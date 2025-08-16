@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+
+html{
+  scroll-behavior: smooth;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Animation button */
+.animated-btn {
+  position: relative;
+  overflow: hidden;
+  background: #3a86ff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.animated-btn::before {
+  content: "";
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  background: #8338ec;
+  border-radius: 50%;
+  transition: width 0.5s ease, height 0.5s ease;
+  z-index: 0;
+}
+
+.animated-btn.hovering::before {
+  width: 300%;
+  height: 300%;
+}
+
+.animated-btn span,
+.animated-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.container{
+  width: 100vw;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 5rem;
+}
+
+@media (max-width: 1200px) {
+  .container {
+    padding: 0 4rem;
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (max-width: 992px) {
+  .container {
+    padding: 0 3rem;
+  }
+}
+@media (max-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+}
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+}
+@media (max-width: 420px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+@media (max-width: 369px) {
+  .container {
+    padding: 0 .5rem;
+  }
 }
